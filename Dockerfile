@@ -16,10 +16,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Aggiornamento pip e installazione delle librerie Python
+# Aggiornamento pip, installazione delle librerie Python e della web app D-Wave Inspector
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt && \
+    dwave install --yes inspector
 
 # Copia dei file del progetto
 COPY . .

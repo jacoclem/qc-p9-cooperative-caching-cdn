@@ -21,6 +21,12 @@ from src.tuning import run_tuning
 from src.sweep_search import run_sweep_search
 from src.embedding import compute_and_save_embeddings, run_qpu_probe
 from src.ortools_solver import run_ortools_baseline
+from src.qpu_solver import (
+    load_and_show_inspector,
+    run_qpu_benchmark,
+    run_qpu_dry_run,
+    run_qpu_result_analysis,
+)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
 
@@ -48,19 +54,19 @@ def parse_args() -> argparse.Namespace:
         "--gamma-cap",
         type=float,
         default=10.0,
-        help="Lagrange multiplier for server capacity constraints.",
+        help="Lagrange multiplier for server capacity constraints (default: 10.0).",
     )
     parser.add_argument(
         "--gamma-rep",
         type=float,
-        default=10.0,
-        help="Lagrange multiplier for content replication constraints.",
+        default=15.0,
+        help="Lagrange multiplier for content replication constraints (default: 15.0).",
     )
     parser.add_argument(
         "--num-reads",
         type=int,
         default=100,
-        help="Number of reads/samples per instance.",
+        help="Number of reads/samples per instance (default: 100).",
     )
     parser.add_argument(
         "--num-sweeps",
@@ -139,13 +145,56 @@ def parse_args() -> argparse.Namespace:
         "--chain-strength",
         type=float,
         default=None,
-        help="Valore di chain_strength per la QPU (default: automatico uniform_torque_compensation)",
+        help="Valore di chain_strength per la QPU (default: None -> automatico uniform_torque_compensation)",
+    )
+    parser.add_argument(
+        "--prefactor",
+        type=float,
+        default=0.5,
+        help="Prefactor per il calcolo automatico di chain_strength tramite uniform_torque_compensation (default: 0.5)",
+    )
+    parser.add_argument(
+        "--annealing-time",
+        type=float,
+        default=None,
+        help="Tempo di annealing per lettura in microsecondi sulla QPU (default: default QPU ~20 us)",
     )
     parser.add_argument(
         "--inspector",
         action="store_true",
         help="Apre dwave-inspector al termine della run QPU",
     )
+    parser.add_argument(
+        "--load-inspector",
+        type=str,
+        default=None,
+        help="Nome o percorso della cartella di benchmark salvata in qpu_result/ da riaprire con dwave-inspector",
+    )
+    group_mode.add_argument(
+        "--qpu-dry-run",
+        action="store_true",
+        help="Calcola e stampa parametri BQM, embedding, chain_strength e stima tempi senza chiamare D-Wave",
+    )
+    group_mode.add_argument(
+        "--qpu-benchmark",
+        action="store_true",
+        help="Esegue il benchmark su QPU D-Wave salvando metriche, dati grezzi e grafici in qpu_result/[gamma_cap]-[gamma_rep]-[num_reads]-[timestamp]/",
+    )
+    group_mode.add_argument(
+        "--qpu-result-analysis",
+        "--qpu-result--analysis",
+        dest="qpu_result_analysis",
+        action="store_true",
+        help="Confronta i risultati di più run QPU salvando i grafici comparativi in qpu_result/analysis/",
+    )
+    parser.add_argument(
+        "--folders",
+        type=str,
+        nargs="+",
+        default=None,
+        help="Lista dei nomi delle cartelle in qpu_result/ da confrontare con --qpu-result-analysis",
+    )
+
     return parser.parse_args()
 
 
@@ -193,6 +242,22 @@ def evaluate_sampleset(
 
 def main() -> None:
     args = parse_args()
+
+    # Riapertura offline di D-Wave Inspector da una cartella di benchmark salvata
+    if args.load_inspector:
+        load_and_show_inspector(
+            benchmark_folder=args.load_inspector,
+            instance_id=args.load_by_id,
+        )
+        return
+
+    # Analisi comparativa tra più cartelle di risultati QPU salvate
+    if args.qpu_result_analysis:
+        run_qpu_result_analysis(
+            folders=args.folders,
+            exp_name=args.exp_name,
+        )
+        return
 
     if args.load_by_id:
         instances = [load_instance_by_id(args.load_by_id)]
@@ -259,10 +324,42 @@ def main() -> None:
                 gamma_cap=args.gamma_cap,
                 gamma_rep=args.gamma_rep,
                 chain_strength=args.chain_strength,
+                prefactor=args.prefactor,
                 num_reads=args.num_reads,
+                annealing_time=args.annealing_time,
                 solver_name=args.solver,
                 open_inspector=args.inspector,
             )
+        return
+
+    # Modalità QPU Dry-Run (calcola e stampa i parametri senza chiamare D-Wave)
+    if args.qpu_dry_run:
+        run_qpu_dry_run(
+            instances=instances,
+            gamma_cap=args.gamma_cap,
+            gamma_rep=args.gamma_rep,
+            chain_strength=args.chain_strength,
+            prefactor=args.prefactor,
+            num_reads=args.num_reads,
+            annealing_time=args.annealing_time,
+            solver_name=args.solver,
+        )
+        return
+
+    # Modalità QPU Benchmark (esegue il batch completo su QPU D-Wave)
+    if args.qpu_benchmark:
+        run_qpu_benchmark(
+            instances=instances,
+            gamma_cap=args.gamma_cap,
+            gamma_rep=args.gamma_rep,
+            chain_strength=args.chain_strength,
+            prefactor=args.prefactor,
+            num_reads=args.num_reads,
+            annealing_time=args.annealing_time,
+            solver_name=args.solver,
+            exp_name=args.exp_name,
+            open_inspector=args.inspector,
+        )
         return
 
     sampler = SimulatedAnnealingSampler()

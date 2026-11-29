@@ -1,0 +1,182 @@
+[
+    {
+        "instance_id": "P09-00",
+        "block": 1,
+        "bqm_vars": 50,
+        "physical_qubits": 129,
+        "max_chain": 5,
+        "avg_chain": 2.58,
+        "time_s": 2.428
+    },
+    {
+        "instance_id": "P09-01",
+        "block": 1,
+        "bqm_vars": 49,
+        "physical_qubits": 148,
+        "max_chain": 6,
+        "avg_chain": 3.02,
+        "time_s": 1.502
+    },
+    {
+        "instance_id": "P09-02",
+        "block": 1,
+        "bqm_vars": 49,
+        "physical_qubits": 117,
+        "max_chain": 5,
+        "avg_chain": 2.39,
+        "time_s": 1.341
+    },
+    {
+        "instance_id": "P09-03",
+        "block": 1,
+        "bqm_vars": 50,
+        "physical_qubits": 129,
+        "max_chain": 5,
+        "avg_chain": 2.58,
+        "time_s": 1.868
+    },
+    {
+        "instance_id": "P09-04",
+        "block": 2,
+        "bqm_vars": 64,
+        "physical_qubits": 201,
+        "max_chain": 7,
+        "avg_chain": 3.14,
+        "time_s": 2.444
+    },
+    {
+        "instance_id": "P09-05",
+        "block": 2,
+        "bqm_vars": 61,
+        "physical_qubits": 193,
+        "max_chain": 7,
+        "avg_chain": 3.16,
+        "time_s": 3.885
+    },
+    {
+        "instance_id": "P09-06",
+        "block": 2,
+        "bqm_vars": 64,
+        "physical_qubits": 201,
+        "max_chain": 7,
+        "avg_chain": 3.14,
+        "time_s": 2.2
+    },
+    {
+        "instance_id": "P09-07",
+        "block": 2,
+        "bqm_vars": 64,
+        "physical_qubits": 201,
+        "max_chain": 7,
+        "avg_chain": 3.14,
+        "time_s": 2.361
+    },
+    {
+        "instance_id": "P09-08",
+        "block": 3,
+        "bqm_vars": 76,
+        "physical_qubits": 284,
+        "max_chain": 9,
+        "avg_chain": 3.74,
+        "time_s": 7.393
+    },
+    {
+        "instance_id": "P09-09",
+        "block": 3,
+        "bqm_vars": 76,
+        "physical_qubits": 284,
+        "max_chain": 9,
+        "avg_chain": 3.74,
+        "time_s": 7.147
+    },
+    {
+        "instance_id": "P09-10",
+        "block": 3,
+        "bqm_vars": 76,
+        "physical_qubits": 284,
+        "max_chain": 9,
+        "avg_chain": 3.74,
+        "time_s": 8.322
+    },
+    {
+        "instance_id": "P09-11",
+        "block": 3,
+        "bqm_vars": 76,
+        "physical_qubits": 284,
+        "max_chain": 9,
+        "avg_chain": 3.74,
+        "time_s": 8.145
+    },
+    {
+        "instance_id": "P09-12",
+        "block": 4,
+        "bqm_vars": 106,
+        "physical_qubits": 474,
+        "max_chain": 10,
+        "avg_chain": 4.47,
+        "time_s": 11.826
+    },
+    {
+        "instance_id": "P09-13",
+        "block": 4,
+        "bqm_vars": 107,
+        "physical_qubits": 513,
+        "max_chain": 11,
+        "avg_chain": 4.79,
+        "time_s": 5.948
+    },
+    {
+        "instance_id": "P09-14",
+        "block": 4,
+        "bqm_vars": 106,
+        "physical_qubits": 481,
+        "max_chain": 10,
+        "avg_chain": 4.54,
+        "time_s": 7.169
+    },
+    {
+        "instance_id": "P09-15",
+        "block": 4,
+        "bqm_vars": 106,
+        "physical_qubits": 460,
+        "max_chain": 10,
+        "avg_chain": 4.34,
+        "time_s": 10.055
+    },
+    {
+        "instance_id": "P09-16",
+        "block": 5,
+        "bqm_vars": 132,
+        "physical_qubits": 827,
+        "max_chain": 15,
+        "avg_chain": 6.27,
+        "time_s": 12.365
+    },
+    {
+        "instance_id": "P09-17",
+        "block": 5,
+        "bqm_vars": 138,
+        "physical_qubits": 762,
+        "max_chain": 14,
+        "avg_chain": 5.52,
+        "time_s": 10.685
+    },
+    {
+        "instance_id": "P09-18",
+        "block": 5,
+        "bqm_vars": 132,
+        "physical_qubits": 827,
+        "max_chain": 15,
+        "avg_chain": 6.27,
+        "time_s": 12.379
+    },
+    {
+        "instance_id": "P09-19",
+        "block": 5,
+        "bqm_vars": 134,
+        "physical_qubits": 822,
+        "max_chain": 15,
+        "avg_chain": 6.13,
+        "time_s": 10.54
+    }
+]
