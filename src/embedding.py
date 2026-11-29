@@ -33,14 +33,15 @@ def compute_and_save_embeddings(
     timeout: int = 120,
 ) -> None:
     """Calcola e salva su JSON gli embedding per le istanze fornite."""
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     sampler = DWaveSampler(solver=solver_name)
     target_edges = list(sampler.edgelist)
     actual_solver = sampler.solver.name
     sampler.client.close()
 
-    logging.info(f"Target QPU: {actual_solver} ({len(target_edges)} couplers)")
+    solver_dir = output_dir / actual_solver
+    solver_dir.mkdir(parents=True, exist_ok=True)
+
+    logging.info(f"Target QPU: {actual_solver} ({len(target_edges)} couplers) -> {solver_dir}")
     summary = []
 
     for inst in instances:
@@ -76,7 +77,7 @@ def compute_and_save_embeddings(
             f"max_chain={max_chain}, avg_chain={avg_chain:.2f}"
         )
 
-        emb_file = output_dir / f"{inst.id}_{actual_solver}.json"
+        emb_file = solver_dir / f"{inst.id}_{actual_solver}.json"
         with emb_file.open("w", encoding="utf-8") as f:
             json.dump(
                 {
@@ -106,7 +107,7 @@ def compute_and_save_embeddings(
             }
         )
 
-    with (output_dir / f"summary_{actual_solver}.json").open("w", encoding="utf-8") as f:
+    with (solver_dir / f"summary_{actual_solver}.json").open("w", encoding="utf-8") as f:
         json.dump(summary, f, indent=4)
 
 
@@ -116,9 +117,14 @@ def load_embedding(
     embeddings_dir: Path = Path("embeddings"),
 ) -> Dict[Any, List[int]]:
     """Carica da disco l'embedding salvato per una specifica istanza e QPU."""
-    emb_file = embeddings_dir / f"{instance_id}_{solver_name}.json"
+    emb_file = embeddings_dir / solver_name / f"{instance_id}_{solver_name}.json"
     if not emb_file.exists():
-        raise FileNotFoundError(f"Embedding non trovato: {emb_file}")
+        # Fallback nella root di embeddings/ se non presente nella sottocartella
+        fallback_file = embeddings_dir / f"{instance_id}_{solver_name}.json"
+        if fallback_file.exists():
+            emb_file = fallback_file
+        else:
+            raise FileNotFoundError(f"Embedding non trovato: {emb_file}")
 
     with emb_file.open("r", encoding="utf-8") as f:
         data = json.load(f)
@@ -131,7 +137,9 @@ def run_qpu_probe(
     gamma_cap: float = 10.0,
     gamma_rep: float = 30.0,
     chain_strength: Optional[float] = None,
+    prefactor: float = 0.5,
     num_reads: int = 100,
+    annealing_time: Optional[float] = None,
     solver_name: str = "Advantage2_system1",
     open_inspector: bool = False,
 ) -> Dict[str, Any]:
@@ -146,20 +154,24 @@ def run_qpu_probe(
     cs = (
         chain_strength
         if chain_strength is not None
-        else float(uniform_torque_compensation(bqm, sampler))
+        else float(uniform_torque_compensation(bqm, sampler, prefactor=prefactor))
     )
 
     logging.info(
         f"Running QPU probe on {instance.id} ({solver_name}) | "
-        f"chain_strength={cs:.2f}, num_reads={num_reads}"
+        f"chain_strength={cs:.2f}, num_reads={num_reads}, "
+        f"annealing_time={annealing_time if annealing_time is not None else 'default'}"
     )
 
-    sampleset = sampler.sample(
-        bqm,
-        num_reads=num_reads,
-        chain_strength=cs,
-        label=f"P09_{instance.id}_cs{cs:.1f}",
-    )
+    sample_kwargs: Dict[str, Any] = {
+        "num_reads": num_reads,
+        "chain_strength": cs,
+        "label": f"P09_{instance.id}_cs{cs:.1f}",
+    }
+    if annealing_time is not None:
+        sample_kwargs["annealing_time"] = float(annealing_time)
+
+    sampleset = sampler.sample(bqm, **sample_kwargs)
 
     # Analisi broken chains e feasibility
     total_reads = 0
@@ -193,7 +205,7 @@ def run_qpu_probe(
         # Avvia il server locale di dwave-inspector (porta 18000 di default)
         os.environ["DWAVE_INSPECTOR_HOST"] = "0.0.0.0"
         os.environ["DWAVE_INSPECTOR_PORT"] = "18000"
-        os.environ["BROWSER"] = "echo"
+        os.environ["BROWSER"] = "python3 -c \"import sys; print(sys.argv[1].replace('0.0.0.0', 'localhost'))\" %s"
         dwave.inspector.show(sampleset)
         input("Inspector attivo su http://localhost:18000 — Premi INVIO per chiudere...")
 

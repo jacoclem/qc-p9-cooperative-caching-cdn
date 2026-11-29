@@ -63,3 +63,5 @@ Thumbs.db
 
 # Jupyter Notebooks (if used for data analysis later)
 .ipynb_checkpoints/
+qpu_result/**/metrics.json
+qpu_result/**/raw_samples/
