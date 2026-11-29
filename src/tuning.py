@@ -8,52 +8,15 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from dwave.samplers import SimulatedAnnealingSampler
-from ortools.linear_solver import pywraplp
+from src.ortools_solver import solve_instance_ortools
 
 from src.bqm_builder import build_bqm
-from src.parser import CachingInstance
 from src.validator import validate_solution
 
-def solve_exact_ilp(instance: CachingInstance) -> float:
-    """Calcola il valore ottimo esatto dell'istanza tramite OR-Tools MILP."""
-    solver = pywraplp.Solver.CreateSolver("SCIP")
-    if solver is None:
-        solver = pywraplp.Solver.CreateSolver("CBC")
-
-    m, n = instance.m, instance.n
-    x = {(h, j): solver.BoolVar(f"x_{h}_{j}") for h in range(m) for j in range(n)}
-
-    # Vincolo capacità del server
-    for h in range(m):
-        solver.Add(
-            sum(instance.sigma[j] * x[h, j] for j in range(n)) <= instance.K[h]
-        )
-
-    # Vincolo ridondanza del contenuto
-    for j in range(n):
-        solver.Add(sum(x[h, j] for h in range(m)) >= instance.r[j])
-
-    objective = solver.Objective()
-
-    # Termini lineari
-    for h in range(m):
-        for j in range(n):
-            objective.SetCoefficient(x[h, j], float(-instance.b[h][j]))
-
-    # Termini quadratici linearizzati
-    for (h, k, j), pen in instance.delta.items():
-        if pen != 0:
-            y = solver.BoolVar(f"y_{h}_{k}_{j}")
-            solver.Add(y >= x[h, j] + x[k, j] - 1)
-            objective.SetCoefficient(y, float(pen))
-
-    objective.SetMinimization()
-
-    status = solver.Solve()
-    if status not in (pywraplp.Solver.OPTIMAL, pywraplp.Solver.FEASIBLE):
-        raise RuntimeError(f"OR-Tools non ha trovato l'ottimo per {instance.id}")
-
-    return float(objective.Value())
+def solve_exact_ilp(instance: CachingInstance, time_limit_s: float = 60.0) -> float:
+    """Compute the exact global objective value using the unified CP-SAT solver."""
+    result = solve_instance_ortools(instance, time_limit_s=time_limit_s)
+    return float(result["exact_objective"])
 
 def evaluate_with_optimality(
     instance: CachingInstance,

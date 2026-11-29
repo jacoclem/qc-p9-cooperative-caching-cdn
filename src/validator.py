@@ -1,25 +1,26 @@
+from collections.abc import Mapping
+from typing import Any, Union
 import numpy as np
-from typing import Dict, Union, Any
+
+
 
 # Estrae la matrice decisionale (m x n) dalla soluzione dove x è un array bidimensionale
-def extract_decision_matrix(solution: Union[Dict[str, Any], np.ndarray, list], m: int, n: int) -> np.ndarray:
-
-    # Se è un dizionario
-    if isinstance(solution, dict):
-        # Creo una matrice x e sostituisco i suoi valori con i valori della matrice soluzione
+def extract_decision_matrix(
+    solution: Union[Mapping[str, Any], np.ndarray, list], m: int, n: int
+) -> np.ndarray:
+    """Extract the binary decision matrix (m x n) from a mapping or array-like solution."""
+    if isinstance(solution, Mapping):
         x = np.zeros((m, n), dtype=int)
         for h in range(m):
             for j in range(n):
                 val = solution.get(f"x_{h}_{j}", 0)
                 x[h, j] = int(round(val))
         return x
-    else:
-        # se non è un dizionario (Solutori classici)
-        x = np.array(solution, dtype=int)
-        # controllo delle dimensioni della matrice
-        if x.shape != (m, n):
-            raise ValueError(f"Dimensione matrice attesa {(m, n)}, ricevuta {x.shape}")
-        return x
+
+    x = np.array(solution, dtype=int)
+    if x.shape != (m, n):
+        raise ValueError(f"Expected matrix shape {(m, n)}, got {x.shape}")
+    return x
 
 
 # Funzione che verifica se la soluzione rispetta i vincoli del problema e calcola il suo punteggio
