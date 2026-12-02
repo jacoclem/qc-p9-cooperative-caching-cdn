@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from typing import Any, Union
+from typing import Any, Dict, Union
 import numpy as np
 
 
