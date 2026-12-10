@@ -28,13 +28,58 @@ from src.qpu_solver import (
     run_qpu_result_analysis,
 )
 
+HELP_TEXT = """\
+------------------------------------------------------------------------------------
+USE:
+  python main.py [mode] [options]
+
+MODE:
+  --tuning-test          Run automated grid search for Lagrange multipliers (gamma_cap, gamma_rep)
+  --sweep-test           Run performance benchmark curve across different num_sweeps values
+  --ortools              Run classical exact baseline (OR-Tools CP-SAT), saving results to ortools-result/
+  --compute-embeddings   Compute and save minor embeddings on the QPU topology for the loaded instances
+  --qpu-probe            Run a single-instance test on QPU using the saved embedding and inspect broken chains
+  --qpu-dry-run          Compute and print BQM, embedding, chain_strength, and time estimates without calling D-Wave
+  --qpu-benchmark        Run the full benchmark on D-Wave QPU, saving metrics, raw samples, and plots to qpu_result/
+  --qpu-result-analysis  Compare results across multiple QPU runs and save comparative plots to qpu_result/analysis/
+  --load-inspector DIR   Reopen dwave-inspector offline from a saved benchmark folder in qpu_result/
+
+OPTIONS:
+  --load-by-id ID        Load a single instance by its ID (e.g., P09-00)
+  --load-by-block {1..5} Load all instances belonging to a specific block (1..5)
+  --gamma-cap FLOAT      Lagrange multiplier for server capacity constraints (default: 10.0)
+  --gamma-rep FLOAT      Lagrange multiplier for content replication constraints (default: 15.0)
+  --slack-margin INT     Margin for capacity lower bound lb = max(0, K[h] - slack_margin) (default: None -> lb=0)
+  --num-reads INT        Number of reads/samples per instance (default: 100)
+  --num-sweeps INT       Number of sweeps per read for Simulated Annealing (default: 1000)
+  --gamma-values F [...] List of gamma values to test in grid search (default: 5 10 15 20 30 50)
+  --sweep-values I [...] List of num_sweeps values to test in sweep search (default: 1000 5000 10000 20000)
+  --compare-sa           When used with --ortools, also run Simulated Annealing and compare against exact optima
+  --solver NAME          D-Wave QPU solver name (default: Advantage2_system1)
+  --embeddings-dir DIR   Folder path to save/load precomputed embeddings (default: embeddings)
+  --chain-strength FLOAT QPU chain_strength value (default: None -> auto uniform_torque_compensation)
+  --prefactor FLOAT      Prefactor for automatic chain_strength via uniform_torque_compensation (default: 0.5)
+  --annealing-time US    Annealing time per read in microseconds on QPU (default: QPU default ~20 us)
+  --inspector            Open dwave-inspector at the end of the QPU run
+  --folders DIR [...]    List of folder names in qpu_result/ to compare with --qpu-result-analysis
+  --exp-name NAME        Experiment label for output subfolders
+  --output PATH          Output path for the JSON metrics report (default: tuning-result/sa_tuning_metrics.json)
+"""
+
 logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
 
 
 def parse_args() -> argparse.Namespace:
     """Parse command line arguments for the solver pipeline."""
     parser = argparse.ArgumentParser(
-        description="Solver for the Cooperative Caching in CDN problem (P09)."
+        description="Solver for the Cooperative Caching in CDN problem (P09).",
+        add_help=False,
+    )
+    parser.add_argument(
+        "-h",
+        "--help",
+        action="store_true",
+        help="Show this help message and exit.",
     )
 
     group_loader = parser.add_mutually_exclusive_group()
@@ -66,7 +111,7 @@ def parse_args() -> argparse.Namespace:
         "--slack-margin",
         type=int,
         default=None,
-        help="Optional slack margin (default: None).",
+        help="Margine per il lower bound del vincolo di capacità: lb = max(0, K[h] - slack_margin). Riduce le variabili slack (default: None -> lb=0).",
     )
     parser.add_argument(
         "--num-reads",
@@ -207,7 +252,33 @@ def parse_args() -> argparse.Namespace:
         help="Lista dei nomi delle cartelle in qpu_result/ da confrontare con --qpu-result-analysis",
     )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.help:
+        print(HELP_TEXT)
+        parser.exit(0)
+
+    has_mode = any(
+        [
+            args.tuning_test,
+            args.sweep_test,
+            args.ortools,
+            args.compute_embeddings,
+            args.qpu_probe,
+            args.qpu_dry_run,
+            args.qpu_benchmark,
+            args.qpu_result_analysis,
+            bool(args.load_inspector),
+        ]
+    )
+    if not has_mode:
+        parser.error(
+            "Nessuna modalità specificata. Scegli una modalità tra: "
+            "--tuning-test, --sweep-test, --ortools, --compute-embeddings, "
+            "--qpu-probe, --qpu-dry-run, --qpu-benchmark, --qpu-result-analysis, --load-inspector."
+        )
+
+    return args
 
 
 def evaluate_sampleset(
