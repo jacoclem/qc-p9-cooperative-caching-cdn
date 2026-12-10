@@ -117,6 +117,7 @@ def run_qpu_dry_run(
     annealing_time: Optional[float] = None,
     solver_name: str = "Advantage2_system1",
     embeddings_dir: Path = DEFAULT_EMBEDDINGS_DIR,
+    slack_margin: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     """Calcola e stampa BQM, embedding, chain_strength e stima tempi QPU senza chiamare D-Wave."""
     at_us = float(annealing_time) if annealing_time is not None else 20.0
@@ -140,7 +141,12 @@ def run_qpu_dry_run(
 
     records: List[Dict[str, Any]] = []
     for inst in instances:
-        bqm, bqm_stats = build_bqm(inst, gamma_cap=gamma_cap, gamma_rep=gamma_rep)
+        bqm, bqm_stats = build_bqm(
+            inst,
+            gamma_cap=gamma_cap,
+            gamma_rep=gamma_rep,
+            slack_margin=slack_margin,
+        )
         emb_info = load_embedding_record(
             inst.id, solver_name=solver_name, embeddings_dir=embeddings_dir
         )
@@ -608,6 +614,7 @@ def run_qpu_benchmark(
     embeddings_dir: Path = DEFAULT_EMBEDDINGS_DIR,
     output_dir: Path = DEFAULT_QPU_RESULTS_DIR,
     exp_name: Optional[str] = None,
+    slack_margin: Optional[int] = None,
     open_inspector: bool = False,
 ) -> Dict[str, Any]:
     """Esegue il benchmark sulla QPU D-Wave e salva tutti i dati in qpu_result/[gammacap]-[gammarep]-[numreads]-[timestamp]/."""
@@ -640,7 +647,12 @@ def run_qpu_benchmark(
 
             # 2. Costruzione BQM e caricamento embedding pre-calcolato
             t_bqm = time.perf_counter()
-            bqm, bqm_stats = build_bqm(inst, gamma_cap=gamma_cap, gamma_rep=gamma_rep)
+            bqm, bqm_stats = build_bqm(
+                inst,
+                gamma_cap=gamma_cap,
+                gamma_rep=gamma_rep,
+                slack_margin=slack_margin,
+            )
             bqm_build_time_s = time.perf_counter() - t_bqm
 
             emb_info = load_embedding_record(

@@ -2,181 +2,181 @@
     {
         "instance_id": "P09-00",
         "block": 1,
-        "bqm_vars": 50,
-        "physical_qubits": 129,
-        "max_chain": 5,
-        "avg_chain": 2.58,
-        "time_s": 1.75
+        "bqm_vars": 44,
+        "physical_qubits": 103,
+        "max_chain": 4,
+        "avg_chain": 2.34,
+        "time_s": 1.479
     },
     {
         "instance_id": "P09-01",
         "block": 1,
-        "bqm_vars": 49,
-        "physical_qubits": 148,
-        "max_chain": 6,
-        "avg_chain": 3.02,
-        "time_s": 1.086
+        "bqm_vars": 44,
+        "physical_qubits": 99,
+        "max_chain": 4,
+        "avg_chain": 2.25,
+        "time_s": 1.62
     },
     {
         "instance_id": "P09-02",
         "block": 1,
-        "bqm_vars": 49,
-        "physical_qubits": 117,
-        "max_chain": 5,
-        "avg_chain": 2.39,
-        "time_s": 1.09
+        "bqm_vars": 44,
+        "physical_qubits": 101,
+        "max_chain": 4,
+        "avg_chain": 2.3,
+        "time_s": 1.214
     },
     {
         "instance_id": "P09-03",
         "block": 1,
-        "bqm_vars": 50,
-        "physical_qubits": 129,
+        "bqm_vars": 44,
+        "physical_qubits": 105,
         "max_chain": 5,
-        "avg_chain": 2.58,
-        "time_s": 1.715
+        "avg_chain": 2.39,
+        "time_s": 1.31
     },
     {
         "instance_id": "P09-04",
         "block": 2,
-        "bqm_vars": 64,
-        "physical_qubits": 201,
-        "max_chain": 7,
-        "avg_chain": 3.14,
-        "time_s": 2.33
+        "bqm_vars": 56,
+        "physical_qubits": 157,
+        "max_chain": 5,
+        "avg_chain": 2.8,
+        "time_s": 2.813
     },
     {
         "instance_id": "P09-05",
         "block": 2,
-        "bqm_vars": 61,
-        "physical_qubits": 193,
-        "max_chain": 7,
-        "avg_chain": 3.16,
-        "time_s": 3.75
+        "bqm_vars": 56,
+        "physical_qubits": 157,
+        "max_chain": 5,
+        "avg_chain": 2.8,
+        "time_s": 2.724
     },
     {
         "instance_id": "P09-06",
         "block": 2,
-        "bqm_vars": 64,
-        "physical_qubits": 201,
-        "max_chain": 7,
-        "avg_chain": 3.14,
-        "time_s": 2.15
+        "bqm_vars": 56,
+        "physical_qubits": 157,
+        "max_chain": 5,
+        "avg_chain": 2.8,
+        "time_s": 2.747
     },
     {
         "instance_id": "P09-07",
         "block": 2,
-        "bqm_vars": 64,
-        "physical_qubits": 201,
-        "max_chain": 7,
-        "avg_chain": 3.14,
-        "time_s": 2.503
+        "bqm_vars": 56,
+        "physical_qubits": 157,
+        "max_chain": 5,
+        "avg_chain": 2.8,
+        "time_s": 2.74
     },
     {
         "instance_id": "P09-08",
         "block": 3,
-        "bqm_vars": 76,
-        "physical_qubits": 284,
-        "max_chain": 9,
-        "avg_chain": 3.74,
-        "time_s": 7.945
+        "bqm_vars": 68,
+        "physical_qubits": 259,
+        "max_chain": 8,
+        "avg_chain": 3.81,
+        "time_s": 4.038
     },
     {
         "instance_id": "P09-09",
         "block": 3,
-        "bqm_vars": 76,
-        "physical_qubits": 284,
-        "max_chain": 9,
-        "avg_chain": 3.74,
-        "time_s": 8.018
+        "bqm_vars": 68,
+        "physical_qubits": 259,
+        "max_chain": 8,
+        "avg_chain": 3.81,
+        "time_s": 4.063
     },
     {
         "instance_id": "P09-10",
         "block": 3,
-        "bqm_vars": 76,
-        "physical_qubits": 284,
-        "max_chain": 9,
-        "avg_chain": 3.74,
-        "time_s": 8.901
+        "bqm_vars": 68,
+        "physical_qubits": 259,
+        "max_chain": 8,
+        "avg_chain": 3.81,
+        "time_s": 4.054
     },
     {
         "instance_id": "P09-11",
         "block": 3,
-        "bqm_vars": 76,
-        "physical_qubits": 284,
-        "max_chain": 9,
-        "avg_chain": 3.74,
-        "time_s": 8.525
+        "bqm_vars": 68,
+        "physical_qubits": 259,
+        "max_chain": 8,
+        "avg_chain": 3.81,
+        "time_s": 3.969
     },
     {
         "instance_id": "P09-12",
         "block": 4,
-        "bqm_vars": 106,
-        "physical_qubits": 474,
-        "max_chain": 10,
-        "avg_chain": 4.47,
-        "time_s": 13.531
+        "bqm_vars": 96,
+        "physical_qubits": 473,
+        "max_chain": 11,
+        "avg_chain": 4.93,
+        "time_s": 7.733
     },
     {
         "instance_id": "P09-13",
         "block": 4,
-        "bqm_vars": 107,
-        "physical_qubits": 513,
-        "max_chain": 11,
-        "avg_chain": 4.79,
-        "time_s": 9.518
+        "bqm_vars": 96,
+        "physical_qubits": 423,
+        "max_chain": 10,
+        "avg_chain": 4.41,
+        "time_s": 13.873
     },
     {
         "instance_id": "P09-14",
         "block": 4,
-        "bqm_vars": 106,
-        "physical_qubits": 481,
+        "bqm_vars": 96,
+        "physical_qubits": 439,
         "max_chain": 10,
-        "avg_chain": 4.54,
-        "time_s": 10.78
+        "avg_chain": 4.57,
+        "time_s": 9.273
     },
     {
         "instance_id": "P09-15",
         "block": 4,
-        "bqm_vars": 106,
-        "physical_qubits": 460,
+        "bqm_vars": 96,
+        "physical_qubits": 434,
         "max_chain": 10,
-        "avg_chain": 4.34,
-        "time_s": 15.835
+        "avg_chain": 4.52,
+        "time_s": 12.832
     },
     {
         "instance_id": "P09-16",
         "block": 5,
-        "bqm_vars": 132,
-        "physical_qubits": 827,
-        "max_chain": 15,
-        "avg_chain": 6.27,
-        "time_s": 19.548
+        "bqm_vars": 120,
+        "physical_qubits": 652,
+        "max_chain": 12,
+        "avg_chain": 5.43,
+        "time_s": 18.037
     },
     {
         "instance_id": "P09-17",
         "block": 5,
-        "bqm_vars": 138,
-        "physical_qubits": 762,
-        "max_chain": 14,
-        "avg_chain": 5.52,
-        "time_s": 19.402
+        "bqm_vars": 120,
+        "physical_qubits": 652,
+        "max_chain": 12,
+        "avg_chain": 5.43,
+        "time_s": 6.52
     },
     {
         "instance_id": "P09-18",
         "block": 5,
-        "bqm_vars": 132,
-        "physical_qubits": 827,
-        "max_chain": 15,
-        "avg_chain": 6.27,
-        "time_s": 24.114
+        "bqm_vars": 120,
+        "physical_qubits": 652,
+        "max_chain": 12,
+        "avg_chain": 5.43,
+        "time_s": 6.541
     },
     {
         "instance_id": "P09-19",
         "block": 5,
-        "bqm_vars": 134,
-        "physical_qubits": 822,
-        "max_chain": 15,
-        "avg_chain": 6.13,
-        "time_s": 19.902
+        "bqm_vars": 120,
+        "physical_qubits": 652,
+        "max_chain": 12,
+        "avg_chain": 5.43,
+        "time_s": 6.614
     }
 ]

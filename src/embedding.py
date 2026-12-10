@@ -30,6 +30,7 @@ def compute_and_save_embeddings(
     output_dir: Path = Path("embeddings"),
     gamma_cap: float = 10.0,
     gamma_rep: float = 10.0,
+    slack_margin: Optional[int] = None,
     timeout: int = 120,
 ) -> None:
     """Calcola e salva su JSON gli embedding per le istanze fornite."""
@@ -46,7 +47,12 @@ def compute_and_save_embeddings(
 
     for inst in instances:
         # I valori numerici di gamma (> 0) non alterano il grafo di interazione del BQM
-        bqm, stats = build_bqm(inst, gamma_cap=gamma_cap, gamma_rep=gamma_rep)
+        bqm, stats = build_bqm(
+            inst,
+            gamma_cap=gamma_cap,
+            gamma_rep=gamma_rep,
+            slack_margin=slack_margin,
+        )
         source_edges = list(bqm.quadratic.keys())
 
         logging.info(
@@ -141,10 +147,16 @@ def run_qpu_probe(
     num_reads: int = 100,
     annealing_time: Optional[float] = None,
     solver_name: str = "Advantage2_system1",
+    slack_margin: Optional[int] = None,
     open_inspector: bool = False,
 ) -> Dict[str, Any]:
     """Esegue una run di prova su QPU usando l'embedding salvato e analizza le broken chains."""
-    bqm, _ = build_bqm(instance, gamma_cap=gamma_cap, gamma_rep=gamma_rep)
+    bqm, _ = build_bqm(
+        instance,
+        gamma_cap=gamma_cap,
+        gamma_rep=gamma_rep,
+        slack_margin=slack_margin,
+    )
     embedding = load_embedding(instance.id, solver_name=solver_name)
 
     qpu = DWaveSampler(solver=solver_name)

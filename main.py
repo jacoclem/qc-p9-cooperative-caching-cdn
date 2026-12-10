@@ -326,6 +326,7 @@ def main() -> None:
             output_dir=args.embeddings_dir,
             gamma_cap=args.gamma_cap,
             gamma_rep=args.gamma_rep,
+            slack_margin=args.slack_margin,
         )
         return
 
@@ -342,6 +343,7 @@ def main() -> None:
                 annealing_time=args.annealing_time,
                 solver_name=args.solver,
                 embeddings_dir=args.embeddings_dir,
+                slack_margin=args.slack_margin,
                 open_inspector=args.inspector,
             )
         return
@@ -358,6 +360,7 @@ def main() -> None:
             annealing_time=args.annealing_time,
             solver_name=args.solver,
             embeddings_dir=args.embeddings_dir,
+            slack_margin=args.slack_margin,
         )
         return
 
@@ -374,6 +377,7 @@ def main() -> None:
             solver_name=args.solver,
             embeddings_dir=args.embeddings_dir,
             exp_name=args.exp_name,
+            slack_margin=args.slack_margin,
             open_inspector=args.inspector,
         )
         return
