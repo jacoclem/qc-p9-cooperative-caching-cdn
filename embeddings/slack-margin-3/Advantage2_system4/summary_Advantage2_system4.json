@@ -1,0 +1,182 @@
+[
+    {
+        "instance_id": "P09-00",
+        "block": 1,
+        "bqm_vars": 44,
+        "physical_qubits": 98,
+        "max_chain": 5,
+        "avg_chain": 2.23,
+        "time_s": 0.18
+    },
+    {
+        "instance_id": "P09-01",
+        "block": 1,
+        "bqm_vars": 44,
+        "physical_qubits": 99,
+        "max_chain": 4,
+        "avg_chain": 2.25,
+        "time_s": 0.253
+    },
+    {
+        "instance_id": "P09-02",
+        "block": 1,
+        "bqm_vars": 44,
+        "physical_qubits": 94,
+        "max_chain": 4,
+        "avg_chain": 2.14,
+        "time_s": 0.219
+    },
+    {
+        "instance_id": "P09-03",
+        "block": 1,
+        "bqm_vars": 44,
+        "physical_qubits": 94,
+        "max_chain": 4,
+        "avg_chain": 2.14,
+        "time_s": 0.182
+    },
+    {
+        "instance_id": "P09-04",
+        "block": 2,
+        "bqm_vars": 56,
+        "physical_qubits": 127,
+        "max_chain": 4,
+        "avg_chain": 2.27,
+        "time_s": 0.464
+    },
+    {
+        "instance_id": "P09-05",
+        "block": 2,
+        "bqm_vars": 56,
+        "physical_qubits": 127,
+        "max_chain": 4,
+        "avg_chain": 2.27,
+        "time_s": 0.44
+    },
+    {
+        "instance_id": "P09-06",
+        "block": 2,
+        "bqm_vars": 56,
+        "physical_qubits": 127,
+        "max_chain": 4,
+        "avg_chain": 2.27,
+        "time_s": 0.449
+    },
+    {
+        "instance_id": "P09-07",
+        "block": 2,
+        "bqm_vars": 56,
+        "physical_qubits": 127,
+        "max_chain": 4,
+        "avg_chain": 2.27,
+        "time_s": 0.443
+    },
+    {
+        "instance_id": "P09-08",
+        "block": 3,
+        "bqm_vars": 68,
+        "physical_qubits": 205,
+        "max_chain": 7,
+        "avg_chain": 3.01,
+        "time_s": 0.543
+    },
+    {
+        "instance_id": "P09-09",
+        "block": 3,
+        "bqm_vars": 68,
+        "physical_qubits": 205,
+        "max_chain": 7,
+        "avg_chain": 3.01,
+        "time_s": 0.548
+    },
+    {
+        "instance_id": "P09-10",
+        "block": 3,
+        "bqm_vars": 68,
+        "physical_qubits": 205,
+        "max_chain": 7,
+        "avg_chain": 3.01,
+        "time_s": 0.545
+    },
+    {
+        "instance_id": "P09-11",
+        "block": 3,
+        "bqm_vars": 68,
+        "physical_qubits": 205,
+        "max_chain": 7,
+        "avg_chain": 3.01,
+        "time_s": 0.545
+    },
+    {
+        "instance_id": "P09-12",
+        "block": 4,
+        "bqm_vars": 96,
+        "physical_qubits": 353,
+        "max_chain": 7,
+        "avg_chain": 3.68,
+        "time_s": 1.693
+    },
+    {
+        "instance_id": "P09-13",
+        "block": 4,
+        "bqm_vars": 96,
+        "physical_qubits": 354,
+        "max_chain": 8,
+        "avg_chain": 3.69,
+        "time_s": 1.666
+    },
+    {
+        "instance_id": "P09-14",
+        "block": 4,
+        "bqm_vars": 96,
+        "physical_qubits": 336,
+        "max_chain": 7,
+        "avg_chain": 3.5,
+        "time_s": 1.873
+    },
+    {
+        "instance_id": "P09-15",
+        "block": 4,
+        "bqm_vars": 96,
+        "physical_qubits": 371,
+        "max_chain": 8,
+        "avg_chain": 3.86,
+        "time_s": 1.122
+    },
+    {
+        "instance_id": "P09-16",
+        "block": 5,
+        "bqm_vars": 120,
+        "physical_qubits": 544,
+        "max_chain": 10,
+        "avg_chain": 4.53,
+        "time_s": 2.867
+    },
+    {
+        "instance_id": "P09-17",
+        "block": 5,
+        "bqm_vars": 120,
+        "physical_qubits": 544,
+        "max_chain": 10,
+        "avg_chain": 4.53,
+        "time_s": 2.886
+    },
+    {
+        "instance_id": "P09-18",
+        "block": 5,
+        "bqm_vars": 120,
+        "physical_qubits": 544,
+        "max_chain": 10,
+        "avg_chain": 4.53,
+        "time_s": 2.863
+    },
+    {
+        "instance_id": "P09-19",
+        "block": 5,
+        "bqm_vars": 120,
+        "physical_qubits": 544,
+        "max_chain": 10,
+        "avg_chain": 4.53,
+        "time_s": 2.871
+    }
+]
