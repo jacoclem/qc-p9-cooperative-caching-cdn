@@ -1,5 +1,5 @@
 from dimod import BinaryQuadraticModel
-from typing import Dict, Any, Tuple
+from typing import Dict, Any, Optional, Tuple
 
 
 def _add_variables(bqm: BinaryQuadraticModel, m: int, n: int) -> None:
@@ -28,6 +28,7 @@ def build_bqm(
     instance: Any,
     gamma_cap: float = 10.0,
     gamma_rep: float = 10.0,
+    slack_margin: Optional[int] = None,
 ) -> Tuple[BinaryQuadraticModel, Dict[str, int]]:
     """Costruisce il BinaryQuadraticModel per il problema P09 e restituisce le statistiche."""
     # Parametri
@@ -58,10 +59,11 @@ def build_bqm(
     # Vincolo capacità del server
     for h in range(m):
         inequality = [(f"x_{h}_{j}", sigma[j]) for j in range(n)]
+        cap_lb = max(0, K[h] - slack_margin) if slack_margin is not None else 0
         bqm.add_linear_inequality_constraint(
             inequality,
             lagrange_multiplier=gamma_cap,
-            lb=0,
+            lb=cap_lb,
             ub=K[h],
             label=f"capacity_{h}",
         )

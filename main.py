@@ -63,6 +63,12 @@ def parse_args() -> argparse.Namespace:
         help="Lagrange multiplier for content replication constraints (default: 15.0).",
     )
     parser.add_argument(
+        "--slack-margin",
+        type=int,
+        default=None,
+        help="Optional slack margin (default: None).",
+    )
+    parser.add_argument(
         "--num-reads",
         type=int,
         default=100,
@@ -140,6 +146,12 @@ def parse_args() -> argparse.Namespace:
         type=str,
         default="Advantage2_system1",
         help="Nome del solver QPU D-Wave (default: Advantage2_system1)",
+    )
+    parser.add_argument(
+        "--embeddings-dir",
+        type=Path,
+        default=Path("embeddings"),
+        help="Percorso della cartella da cui caricare gli embedding salvati (default: embeddings)",
     )
     parser.add_argument(
         "--chain-strength",
@@ -311,6 +323,7 @@ def main() -> None:
         compute_and_save_embeddings(
             instances=instances,
             solver_name=args.solver,
+            output_dir=args.embeddings_dir,
             gamma_cap=args.gamma_cap,
             gamma_rep=args.gamma_rep,
         )
@@ -328,6 +341,7 @@ def main() -> None:
                 num_reads=args.num_reads,
                 annealing_time=args.annealing_time,
                 solver_name=args.solver,
+                embeddings_dir=args.embeddings_dir,
                 open_inspector=args.inspector,
             )
         return
@@ -343,6 +357,7 @@ def main() -> None:
             num_reads=args.num_reads,
             annealing_time=args.annealing_time,
             solver_name=args.solver,
+            embeddings_dir=args.embeddings_dir,
         )
         return
 
@@ -357,6 +372,7 @@ def main() -> None:
             num_reads=args.num_reads,
             annealing_time=args.annealing_time,
             solver_name=args.solver,
+            embeddings_dir=args.embeddings_dir,
             exp_name=args.exp_name,
             open_inspector=args.inspector,
         )
@@ -377,6 +393,7 @@ def main() -> None:
             instance,
             gamma_cap=args.gamma_cap,
             gamma_rep=args.gamma_rep,
+            slack_margin=args.slack_margin,
         )
         bqm_build_time = time.perf_counter() - t0
 
