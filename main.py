@@ -20,6 +20,7 @@ from src.validator import validate_solution
 from src.tuning import run_tuning
 from src.sweep_search import run_sweep_search
 from src.embedding import compute_and_save_embeddings, run_qpu_probe
+from src.greedy_solver import run_greedy_baseline
 from src.ortools_solver import run_ortools_baseline
 from src.qpu_solver import (
     load_and_show_inspector,
@@ -36,13 +37,15 @@ USE:
 MODE:
   --tuning-test          Run automated grid search for Lagrange multipliers (gamma_cap, gamma_rep)
   --sweep-test           Run performance benchmark curve across different num_sweeps values
-  --ortools              Run classical exact baseline (OR-Tools CP-SAT), saving results to ortools-result/
   --compute-embeddings   Compute and save minor embeddings on the QPU topology for the loaded instances
   --qpu-probe            Run a single-instance test on QPU using the saved embedding and inspect broken chains
   --qpu-dry-run          Compute and print BQM, embedding, chain_strength, and time estimates without calling D-Wave
   --qpu-benchmark        Run the full benchmark on D-Wave QPU, saving metrics, raw samples, and plots to qpu_result/
   --qpu-result-analysis  Compare results across multiple QPU runs and save comparative plots to qpu_result/analysis/
   --load-inspector DIR   Reopen dwave-inspector offline from a saved benchmark folder in qpu_result/
+  CLASSIC SOLVER
+    --ortools              Run classical exact baseline (OR-Tools CP-SAT), saving results to ortools-result/
+    --greedy               Run classical solving using greedy euristic algorithm, saving results greedy/result/
 
 OPTIONS:
   --load-by-id ID        Load a single instance by its ID (e.g., P09-00)
@@ -148,6 +151,11 @@ def parse_args() -> argparse.Namespace:
         dest="ortools",
         action="store_true",
         help="Run classical exact baseline (OR-Tools CP-SAT) saving results to ortools-result/.",
+    )
+    group_mode.add_argument(
+        "--greedy",
+        action="store_true",
+        help="Run classical greedy heuristic baseline.",
     )
     parser.add_argument(
         "--compare-sa",
@@ -263,6 +271,7 @@ def parse_args() -> argparse.Namespace:
             args.tuning_test,
             args.sweep_test,
             args.ortools,
+            args.greedy,
             args.compute_embeddings,
             args.qpu_probe,
             args.qpu_dry_run,
@@ -274,7 +283,7 @@ def parse_args() -> argparse.Namespace:
     if not has_mode:
         parser.error(
             "Nessuna modalità specificata. Scegli una modalità tra: "
-            "--tuning-test, --sweep-test, --ortools, --compute-embeddings, "
+            "--tuning-test, --sweep-test, --ortools, --greedy, --compute-embeddings, "
             "--qpu-probe, --qpu-dry-run, --qpu-benchmark, --qpu-result-analysis, --load-inspector."
         )
 
@@ -385,6 +394,14 @@ def main() -> None:
             gamma_rep=args.gamma_rep,
             num_reads=args.num_reads,
             num_sweeps=args.num_sweeps,
+            exp_name=args.exp_name,
+        )
+        return
+
+    # Modalità euristica classica Greedy
+    if args.greedy:
+        run_greedy_baseline(
+            instances=instances,
             exp_name=args.exp_name,
         )
         return
