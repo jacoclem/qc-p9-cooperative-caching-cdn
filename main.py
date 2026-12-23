@@ -19,9 +19,12 @@ from src.parser import (
 from src.validator import validate_solution
 from src.tuning import run_tuning
 from src.sweep_search import run_sweep_search
+from src.analysis import run_analysis
 from src.embedding import compute_and_save_embeddings, run_qpu_probe
 from src.greedy_solver import run_greedy_baseline
 from src.ortools_solver import run_ortools_baseline
+from src.sa_solver import run_sa_baseline
+from src.ts_solver import run_ts_baseline
 from src.qpu_solver import (
     load_and_show_inspector,
     run_qpu_benchmark,
@@ -40,12 +43,15 @@ MODE:
   --compute-embeddings   Compute and save minor embeddings on the QPU topology for the loaded instances
   --qpu-probe            Run a single-instance test on QPU using the saved embedding and inspect broken chains
   --qpu-dry-run          Compute and print BQM, embedding, chain_strength, and time estimates without calling D-Wave
-  --qpu-benchmark        Run the full benchmark on D-Wave QPU, saving metrics, raw samples, and plots to qpu_result/
-  --qpu-result-analysis  Compare results across multiple QPU runs and save comparative plots to qpu_result/analysis/
-  --load-inspector DIR   Reopen dwave-inspector offline from a saved benchmark folder in qpu_result/
+  --qpu-benchmark        Run the full benchmark on D-Wave QPU, saving metrics, raw samples, and plots to results/qpu-results/
+  --qpu-result-analysis  Compare results across multiple QPU runs and save comparative plots to results/qpu-results/analysis/
+  --analysis             Compare any solver folders (--folders, --alias-folders) without auto-loading exact solver
+  --load-inspector DIR   Reopen dwave-inspector offline from a saved benchmark folder in results/qpu-results/
   CLASSIC SOLVER
-    --ortools              Run classical exact baseline (OR-Tools CP-SAT), saving results to ortools-result/
-    --greedy               Run classical solving using greedy euristic algorithm, saving results greedy/result/
+    --ortools              Run classical exact baseline (OR-Tools CP-SAT), saving results to results/ortools-result/
+    --greedy               Run classical greedy heuristic baseline, saving results to results/greedy-result/
+    --sa                   Run classical Simulated Annealing baseline, saving results to results/sa-result/
+    --ts                   Run classical Tabu Search baseline, saving results to results/ts-result/
 
 OPTIONS:
   --load-by-id ID        Load a single instance by its ID (e.g., P09-00)
@@ -64,9 +70,10 @@ OPTIONS:
   --prefactor FLOAT      Prefactor for automatic chain_strength via uniform_torque_compensation (default: 0.5)
   --annealing-time US    Annealing time per read in microseconds on QPU (default: QPU default ~20 us)
   --inspector            Open dwave-inspector at the end of the QPU run
-  --folders DIR [...]    List of folder names in qpu_result/ to compare with --qpu-result-analysis
+  --folders DIR [...]    List of folder names/paths to compare with --analysis or --qpu-result-analysis
+  --alias-folders A [..] Optional display aliases matching --folders order for cleaner plots
   --exp-name NAME        Experiment label for output subfolders
-  --output PATH          Output path for the JSON metrics report (default: tuning-result/sa_tuning_metrics.json)
+  --output PATH          Output path for the JSON metrics report (default: results/tuning-results/sa_tuning_metrics.json)
 """
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
@@ -131,7 +138,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=str,
-        default="tuning-result/sa_tuning_metrics.json",
+        default="results/tuning-results/sa_tuning_metrics.json",
         help="Output path for the JSON metrics report.",
     )
     group_mode = parser.add_mutually_exclusive_group()
@@ -150,12 +157,22 @@ def parse_args() -> argparse.Namespace:
         "--exact-solver",
         dest="ortools",
         action="store_true",
-        help="Run classical exact baseline (OR-Tools CP-SAT) saving results to ortools-result/.",
+        help="Run classical exact baseline (OR-Tools CP-SAT) saving results to results/ortools-results/.",
     )
     group_mode.add_argument(
         "--greedy",
         action="store_true",
         help="Run classical greedy heuristic baseline.",
+    )
+    group_mode.add_argument(
+        "--sa",
+        action="store_true",
+        help="Run classical Simulated Annealing baseline saving results to results/sa-result/.",
+    )
+    group_mode.add_argument(
+        "--ts",
+        action="store_true",
+        help="Run classical Tabu Search baseline saving results to results/ts-result/.",
     )
     parser.add_argument(
         "--compare-sa",
@@ -180,7 +197,7 @@ def parse_args() -> argparse.Namespace:
         "--exp-name",
         type=str,
         default=None,
-        help="Experiment label (creates folder <exp-name> inside tuning-result/ or sweep-result/).",
+        help="Experiment label (creates folder <exp-name> inside results/tuning-results/ or results/sweep-results/).",
     )
     #Embedding
     # Embedding & QPU Probe
@@ -233,7 +250,7 @@ def parse_args() -> argparse.Namespace:
         "--load-inspector",
         type=str,
         default=None,
-        help="Nome o percorso della cartella di benchmark salvata in qpu_result/ da riaprire con dwave-inspector",
+        help="Nome o percorso della cartella di benchmark salvata in results/qpu-results/ da riaprire con dwave-inspector",
     )
     group_mode.add_argument(
         "--qpu-dry-run",
@@ -243,21 +260,33 @@ def parse_args() -> argparse.Namespace:
     group_mode.add_argument(
         "--qpu-benchmark",
         action="store_true",
-        help="Esegue il benchmark su QPU D-Wave salvando metriche, dati grezzi e grafici in qpu_result/[gamma_cap]-[gamma_rep]-[num_reads]-[timestamp]/",
+        help="Esegue il benchmark su QPU D-Wave salvando metriche, dati grezzi e grafici in results/qpu-results/[gamma_cap]-[gamma_rep]-[num_reads]-[timestamp]/",
     )
     group_mode.add_argument(
         "--qpu-result-analysis",
         "--qpu-result--analysis",
         dest="qpu_result_analysis",
         action="store_true",
-        help="Confronta i risultati di più run QPU salvando i grafici comparativi in qpu_result/analysis/",
+        help="Confronta i risultati di più run QPU salvando i grafici comparativi in results/qpu-results/analysis/",
+    )
+    group_mode.add_argument(
+        "--analysis",
+        action="store_true",
+        help="Confronta qualsiasi insieme di cartelle (--folders, --alias-folders) salvando tabella e grafici in results/analysis/",
     )
     parser.add_argument(
         "--folders",
         type=str,
         nargs="+",
         default=None,
-        help="Lista dei nomi delle cartelle in qpu_result/ da confrontare con --qpu-result-analysis",
+        help="Lista dei nomi o percorsi delle cartelle da confrontare con --analysis o --qpu-result-analysis",
+    )
+    parser.add_argument(
+        "--alias-folders",
+        type=str,
+        nargs="+",
+        default=None,
+        help="Alias nello stesso ordine di --folders per rendere più puliti i grafici di --analysis",
     )
 
     args = parser.parse_args()
@@ -272,19 +301,22 @@ def parse_args() -> argparse.Namespace:
             args.sweep_test,
             args.ortools,
             args.greedy,
+            args.sa,
+            args.ts,
             args.compute_embeddings,
             args.qpu_probe,
             args.qpu_dry_run,
             args.qpu_benchmark,
             args.qpu_result_analysis,
+            args.analysis,
             bool(args.load_inspector),
         ]
     )
     if not has_mode:
         parser.error(
             "Nessuna modalità specificata. Scegli una modalità tra: "
-            "--tuning-test, --sweep-test, --ortools, --greedy, --compute-embeddings, "
-            "--qpu-probe, --qpu-dry-run, --qpu-benchmark, --qpu-result-analysis, --load-inspector."
+            "--tuning-test, --sweep-test, --ortools, --greedy, --sa, --ts, --compute-embeddings, "
+            "--qpu-probe, --qpu-dry-run, --qpu-benchmark, --qpu-result-analysis, --analysis, --load-inspector."
         )
 
     return args
@@ -340,6 +372,15 @@ def main() -> None:
         load_and_show_inspector(
             benchmark_folder=args.load_inspector,
             instance_id=args.load_by_id,
+        )
+        return
+
+    # Analisi comparativa generica tra cartelle di solver qualsiasi
+    if args.analysis:
+        run_analysis(
+            folders=args.folders,
+            alias_folders=args.alias_folders,
+            exp_name=args.exp_name,
         )
         return
 
@@ -401,6 +442,27 @@ def main() -> None:
     # Modalità euristica classica Greedy
     if args.greedy:
         run_greedy_baseline(
+            instances=instances,
+            exp_name=args.exp_name,
+        )
+        return
+
+    # Modalità Simulated Annealing classico
+    if args.sa:
+        run_sa_baseline(
+            instances=instances,
+            gamma_cap=args.gamma_cap,
+            gamma_rep=args.gamma_rep,
+            slack_margin=args.slack_margin,
+            num_reads=args.num_reads,
+            num_sweeps=args.num_sweeps,
+            exp_name=args.exp_name,
+        )
+        return
+
+    # Modalità Tabu Search classico
+    if args.ts:
+        run_ts_baseline(
             instances=instances,
             exp_name=args.exp_name,
         )
@@ -528,7 +590,7 @@ def main() -> None:
         )
 
     output_path = (
-        Path("tuning-result") / args.exp_name / "metrics.json"
+        Path("results/tuning-result") / args.exp_name / "metrics.json"
         if args.exp_name
         else Path(args.output)
     )

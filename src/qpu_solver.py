@@ -25,7 +25,7 @@ from src.ortools_solver import solve_instance_ortools
 from src.parser import CachingInstance, load_instance_by_id
 from src.validator import validate_solution
 
-DEFAULT_QPU_RESULTS_DIR = Path("qpu_result")
+DEFAULT_QPU_RESULTS_DIR = Path("results/qpu-result")
 DEFAULT_EMBEDDINGS_DIR = Path("embeddings")
 
 

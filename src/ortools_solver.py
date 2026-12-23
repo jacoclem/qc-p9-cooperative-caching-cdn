@@ -18,7 +18,7 @@ from src.bqm_builder import build_bqm
 from src.parser import CachingInstance
 from src.validator import validate_solution
 
-DEFAULT_ORTOOLS_RESULTS_DIR = Path("ortools-result")
+DEFAULT_ORTOOLS_RESULTS_DIR = Path("results/ortools-result")
 
 
 def solve_instance_ortools(

@@ -184,16 +184,16 @@ def run_tuning(
             )
 
     if exp_name:
-        exp_dir = Path("tuning-result") / exp_name
+        exp_dir = Path("results/tuning-result") / exp_name
         exp_dir.mkdir(parents=True, exist_ok=True)
         json_path = exp_dir / "metrics.json"
         img_path = exp_dir / "tuning_heatmap.png"
         readme_path = exp_dir / "README.md"
     else:
-        tuning_dir = Path("tuning-result")
+        tuning_dir = Path("results/tuning-result")
         json_path = (
             output_path
-            if output_path.parts and output_path.parts[0] == "tuning-result"
+            if len(output_path.parts) >= 2 and output_path.parts[:2] == ("results", "tuning-result")
             else tuning_dir / output_path.name
         )
         img_path = json_path.with_suffix(".png")

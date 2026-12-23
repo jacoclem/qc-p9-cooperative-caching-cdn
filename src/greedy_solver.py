@@ -12,7 +12,7 @@ from src.ortools_solver import solve_instance_ortools
 from src.parser import CachingInstance
 from src.validator import validate_solution
 
-DEFAULT_GREEDY_RESULTS_DIR = Path("greedy-result")
+DEFAULT_GREEDY_RESULTS_DIR = Path("results/greedy-result")
 
 def solve_greedy(instance: Dict[str, Any], strategy: str = "ratio") -> Dict[str, Any]:
     """

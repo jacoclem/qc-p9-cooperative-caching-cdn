@@ -1,0 +1,275 @@
+{
+    "analysis_name": "confronto-solutori-classici",
+    "timestamp": "20261223_105012",
+    "experiments": [
+        {
+            "label": "OR-Tools",
+            "folder": "results/ortools-result/benchmark_ortools",
+            "blocks": {
+                "1": {
+                    "block": 1,
+                    "num_instances": 4,
+                    "m": 3,
+                    "n": 8,
+                    "avg_objective": -112.25,
+                    "std_objective": 5.1174,
+                    "avg_rel_gap_pct": 0.0,
+                    "std_rel_gap_pct": 0.0,
+                    "avg_time_ms": 15.8674,
+                    "std_time_ms": 2.7776
+                },
+                "2": {
+                    "block": 2,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 8,
+                    "avg_objective": -143.25,
+                    "std_objective": 14.3766,
+                    "avg_rel_gap_pct": 0.0,
+                    "std_rel_gap_pct": 0.0,
+                    "avg_time_ms": 10.5998,
+                    "std_time_ms": 2.8365
+                },
+                "3": {
+                    "block": 3,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 10,
+                    "avg_objective": -162.0,
+                    "std_objective": 15.3134,
+                    "avg_rel_gap_pct": 0.0,
+                    "std_rel_gap_pct": 0.0,
+                    "avg_time_ms": 30.884,
+                    "std_time_ms": 27.6917
+                },
+                "4": {
+                    "block": 4,
+                    "num_instances": 4,
+                    "m": 5,
+                    "n": 11,
+                    "avg_objective": -205.5,
+                    "std_objective": 5.172,
+                    "avg_rel_gap_pct": 0.0,
+                    "std_rel_gap_pct": 0.0,
+                    "avg_time_ms": 51.7521,
+                    "std_time_ms": 33.9137
+                },
+                "5": {
+                    "block": 5,
+                    "num_instances": 4,
+                    "m": 6,
+                    "n": 12,
+                    "avg_objective": -252.75,
+                    "std_objective": 4.657,
+                    "avg_rel_gap_pct": 0.0,
+                    "std_rel_gap_pct": 0.0,
+                    "avg_time_ms": 36.1308,
+                    "std_time_ms": 12.7978
+                }
+            }
+        },
+        {
+            "label": "Greedy Solver",
+            "folder": "results/greedy-result/greedy-benchmark",
+            "blocks": {
+                "1": {
+                    "block": 1,
+                    "num_instances": 4,
+                    "m": 3,
+                    "n": 8,
+                    "avg_objective": -110.6667,
+                    "std_objective": 4.9216,
+                    "avg_rel_gap_pct": 1.1478,
+                    "std_rel_gap_pct": 1.0308,
+                    "avg_time_ms": 0.4153,
+                    "std_time_ms": 0.1744
+                },
+                "2": {
+                    "block": 2,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 8,
+                    "avg_objective": -139.75,
+                    "std_objective": 13.3861,
+                    "avg_rel_gap_pct": 2.3738,
+                    "std_rel_gap_pct": 1.6321,
+                    "avg_time_ms": 0.532,
+                    "std_time_ms": 0.1352
+                },
+                "3": {
+                    "block": 3,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 10,
+                    "avg_objective": -158.5,
+                    "std_objective": 15.0416,
+                    "avg_rel_gap_pct": 2.1621,
+                    "std_rel_gap_pct": 1.2314,
+                    "avg_time_ms": 0.4796,
+                    "std_time_ms": 0.0854
+                },
+                "4": {
+                    "block": 4,
+                    "num_instances": 4,
+                    "m": 5,
+                    "n": 11,
+                    "avg_objective": -199.0,
+                    "std_objective": 3.3912,
+                    "avg_rel_gap_pct": 3.1385,
+                    "std_rel_gap_pct": 1.2281,
+                    "avg_time_ms": 1.1816,
+                    "std_time_ms": 0.3026
+                },
+                "5": {
+                    "block": 5,
+                    "num_instances": 4,
+                    "m": 6,
+                    "n": 12,
+                    "avg_objective": -245.25,
+                    "std_objective": 6.6097,
+                    "avg_rel_gap_pct": 2.9629,
+                    "std_rel_gap_pct": 2.09,
+                    "avg_time_ms": 2.2497,
+                    "std_time_ms": 1.1733
+                }
+            }
+        },
+        {
+            "label": "Simulated Annealing",
+            "folder": "results/sa-result/bench-simulated-annealing-g10-15-1k-1k",
+            "blocks": {
+                "1": {
+                    "block": 1,
+                    "num_instances": 4,
+                    "m": 3,
+                    "n": 8,
+                    "avg_objective": -112.25,
+                    "std_objective": 5.1174,
+                    "avg_rel_gap_pct": 0.0,
+                    "std_rel_gap_pct": 0.0,
+                    "avg_time_ms": 1591.0275,
+                    "std_time_ms": 68.1041
+                },
+                "2": {
+                    "block": 2,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 8,
+                    "avg_objective": -139.25,
+                    "std_objective": 12.4574,
+                    "avg_rel_gap_pct": 2.6718,
+                    "std_rel_gap_pct": 1.3762,
+                    "avg_time_ms": 1927.9986,
+                    "std_time_ms": 162.6295
+                },
+                "3": {
+                    "block": 3,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 10,
+                    "avg_objective": -155.5,
+                    "std_objective": 16.1012,
+                    "avg_rel_gap_pct": 4.0918,
+                    "std_rel_gap_pct": 0.9861,
+                    "avg_time_ms": 2581.5106,
+                    "std_time_ms": 312.6388
+                },
+                "4": {
+                    "block": 4,
+                    "num_instances": 4,
+                    "m": 5,
+                    "n": 11,
+                    "avg_objective": -189.0,
+                    "std_objective": 6.0415,
+                    "avg_rel_gap_pct": 8.037,
+                    "std_rel_gap_pct": 1.3466,
+                    "avg_time_ms": 3086.1736,
+                    "std_time_ms": 880.5821
+                },
+                "5": {
+                    "block": 5,
+                    "num_instances": 4,
+                    "m": 6,
+                    "n": 12,
+                    "avg_objective": -229.75,
+                    "std_objective": 7.0843,
+                    "avg_rel_gap_pct": 9.1149,
+                    "std_rel_gap_pct": 1.4908,
+                    "avg_time_ms": 4437.6125,
+                    "std_time_ms": 396.3159
+                }
+            }
+        },
+        {
+            "label": "Tabu Search",
+            "folder": "results/ts-result/benchmark-tabu-search-1",
+            "blocks": {
+                "1": {
+                    "block": 1,
+                    "num_instances": 4,
+                    "m": 3,
+                    "n": 8,
+                    "avg_objective": -112.0,
+                    "std_objective": 5.4314,
+                    "avg_rel_gap_pct": 0.2358,
+                    "std_rel_gap_pct": 0.4085,
+                    "avg_time_ms": 96.0065,
+                    "std_time_ms": 69.2616
+                },
+                "2": {
+                    "block": 2,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 8,
+                    "avg_objective": -142.0,
+                    "std_objective": 14.089,
+                    "avg_rel_gap_pct": 0.8594,
+                    "std_rel_gap_pct": 0.7015,
+                    "avg_time_ms": 518.6788,
+                    "std_time_ms": 70.358
+                },
+                "3": {
+                    "block": 3,
+                    "num_instances": 4,
+                    "m": 4,
+                    "n": 10,
+                    "avg_objective": -160.0,
+                    "std_objective": 15.5563,
+                    "avg_rel_gap_pct": 1.2604,
+                    "std_rel_gap_pct": 0.7732,
+                    "avg_time_ms": 670.9952,
+                    "std_time_ms": 135.5363
+                },
+                "4": {
+                    "block": 4,
+                    "num_instances": 4,
+                    "m": 5,
+                    "n": 11,
+                    "avg_objective": -202.25,
+                    "std_objective": 4.3804,
+                    "avg_rel_gap_pct": 1.5497,
+                    "std_rel_gap_pct": 2.1411,
+                    "avg_time_ms": 1256.3063,
+                    "std_time_ms": 313.0318
+                },
+                "5": {
+                    "block": 5,
+                    "num_instances": 4,
+                    "m": 6,
+                    "n": 12,
+                    "avg_objective": -249.75,
+                    "std_objective": 6.4177,
+                    "avg_rel_gap_pct": 1.1951,
+                    "std_rel_gap_pct": 1.2249,
+                    "avg_time_ms": 1684.1418,
+                    "std_time_ms": 590.3098
+                }
+            }
+        }
+    ],
+    "generated_plots": [
+        "1_best_objective_by_block.png",
+        "2_gap_from_optimum_by_block.png",
+        "3_execution_time_by_block.png"
+    ]
+}

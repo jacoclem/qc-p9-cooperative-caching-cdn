@@ -71,10 +71,10 @@ def run_sweep_search(
     gamma_cap: float = 10.0,
     gamma_rep: float = 10.0,
     num_reads: int = 100,
-    output_path: Path = Path("sweep-result/sweep_search_metrics.json"),
+    output_path: Path = Path("results/sweep-result/sweep_search_metrics.json"),
     exp_name: str | None = None,
 ) -> list[dict]:
-    """Esegue il benchmark al variare di num_sweeps, salva i risultati in sweep-result/ e traccia la curva."""
+    """Esegue il benchmark al variare di num_sweeps, salva i risultati in results/sweep-result/ e traccia la curva."""
     sweeps_list = (
         sorted(set(DEFAULT_SWEEP_VALUES))
         if not sweep_values
@@ -138,15 +138,15 @@ def run_sweep_search(
         )
 
     if exp_name:
-        exp_dir = Path("sweep-result") / exp_name
+        exp_dir = Path("results/sweep-result") / exp_name
         exp_dir.mkdir(parents=True, exist_ok=True)
         json_path = exp_dir / "sweep_metrics.json"
         img_path = exp_dir / "sweep_curve.png"
     else:
-        sweep_dir = Path("sweep-result")
+        sweep_dir = Path("results/sweep-result")
         json_path = (
             output_path
-            if output_path.parts and output_path.parts[0] == "sweep-result"
+            if len(output_path.parts) >= 2 and output_path.parts[:2] == ("results", "sweep-result")
             else sweep_dir / output_path.name
         )
         img_path = json_path.with_suffix(".png")
